@@ -1,0 +1,122 @@
+[
+  {
+    "round": 1,
+    "accuracy": 88.33,
+    "balanced_accuracy": 77.83,
+    "macro_f1": 81.59
+  },
+  {
+    "round": 2,
+    "accuracy": 89.96,
+    "balanced_accuracy": 83.7,
+    "macro_f1": 85.53
+  },
+  {
+    "round": 3,
+    "accuracy": 90.58,
+    "balanced_accuracy": 83.92,
+    "macro_f1": 85.39
+  },
+  {
+    "round": 4,
+    "accuracy": 89.34,
+    "balanced_accuracy": 82.23,
+    "macro_f1": 84.17
+  },
+  {
+    "round": 5,
+    "accuracy": 90.82,
+    "balanced_accuracy": 84.47,
+    "macro_f1": 86.16
+  },
+  {
+    "round": 6,
+    "accuracy": 90.89,
+    "balanced_accuracy": 86.34,
+    "macro_f1": 87.56
+  },
+  {
+    "round": 7,
+    "accuracy": 91.6,
+    "balanced_accuracy": 87.31,
+    "macro_f1": 88.03
+  },
+  {
+    "round": 8,
+    "accuracy": 91.44,
+    "balanced_accuracy": 85.74,
+    "macro_f1": 87.17
+  },
+  {
+    "round": 9,
+    "accuracy": 91.6,
+    "balanced_accuracy": 86.36,
+    "macro_f1": 88.01
+  },
+  {
+    "round": 10,
+    "accuracy": 92.06,
+    "balanced_accuracy": 88.58,
+    "macro_f1": 89.2
+  },
+  {
+    "round": 11,
+    "accuracy": 92.06,
+    "balanced_accuracy": 88.35,
+    "macro_f1": 88.83
+  },
+  {
+    "round": 12,
+    "accuracy": 92.45,
+    "balanced_accuracy": 89.33,
+    "macro_f1": 89.59
+  },
+  {
+    "round": 13,
+    "accuracy": 93.39,
+    "balanced_accuracy": 90.66,
+    "macro_f1": 90.94
+  },
+  {
+    "round": 14,
+    "accuracy": 93.46,
+    "balanced_accuracy": 91.68,
+    "macro_f1": 91.2
+  },
+  {
+    "round": 15,
+    "accuracy": 92.92,
+    "balanced_accuracy": 89.5,
+    "macro_f1": 90.11
+  },
+  {
+    "round": 16,
+    "accuracy": 93.7,
+    "balanced_accuracy": 90.85,
+    "macro_f1": 90.95
+  },
+  {
+    "round": 17,
+    "accuracy": 93.23,
+    "balanced_accuracy": 90.68,
+    "macro_f1": 90.81
+  },
+  {
+    "round": 18,
+    "accuracy": 93.54,
+    "balanced_accuracy": 90.56,
+    "macro_f1": 91.0
+  },
+  {
+    "round": 19,
+    "accuracy": 94.16,
+    "balanced_accuracy": 90.95,
+    "macro_f1": 91.65
+  },
+  {
+    "round": 20,
+    "accuracy": 94.4,
+    "balanced_accuracy": 92.75,
+    "macro_f1": 92.46
+  }
+]

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>FedMed v3 | Privacy-Preserving Diagnosis</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 820px; margin: 40px auto; padding: 0 20px; color: #111; background: #fff; }
+    h2 { margin-bottom: 6px; }
+    .badge { display: inline-block; background: #f3f3f3; border: 1px solid #ddd; padding: 4px 10px; border-radius: 4px; font-size: 12px; margin-bottom: 20px; }
+    .card { border: 1px solid #111; padding: 22px; border-radius: 6px; margin-bottom: 20px; }
+    button { background: #111; color: #fff; border: none; padding: 10px 18px; border-radius: 4px; cursor: pointer; font-weight: 500; }
+    button:hover { background: #333; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+    th, td { border-bottom: 1px solid #ddd; padding: 8px; text-align: left; }
+    .privacy-note { font-size: 12px; color: #444; margin-top: 10px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+    .grid img { max-width: 100%; border: 1px solid #ddd; }
+  </style>
+</head>
+<body>
+  <h2>Federated Medical Image Diagnosis (v3)</h2>
+  <div class="badge">Backbone: Dermoscopy Swin Transformer | Aggregation: FedProx + Differential Privacy (σ=0.003)</div>
+
+  <div class="card">
+    <h3>1. Hospital Node Local Inference</h3>
+    <input type="file" id="imgInput" accept="image/*" />
+    <button onclick="runDiagnosis()">Analyze Lesion Image</button>
+    <div id="result" style="margin-top: 16px;"></div>
+  </div>
+
+  <div class="card">
+    <h3>2. Centralized vs. Federated Evaluation (Held-Out Test Set)</h3>
+    <button onclick="loadMetrics()">Load Benchmark Results & Plots</button>
+    <div id="metricsArea" style="margin-top: 14px;"></div>
+  </div>
+
+  <script>
+    async function runDiagnosis() {
+      const file = document.getElementById('imgInput').files[0];
+      if (!file) return alert("Select a dermoscopic image first.");
+      const formData = new FormData();
+      formData.append("file", file);
+
+      const res = await fetch("/predict", {
+        method: "POST",
+        headers: { "X-Hospital-Key": "HOSPITAL_NODE_01" },
+        body: formData
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        document.getElementById("result").innerHTML = `<span style="color:red;">${data.detail}</span>`;
+        return;
+      }
+      const rows = data.top_3.map(p => `<tr><td>${p.class}</td><td>${p.confidence}%</td></tr>`).join("");
+      document.getElementById("result").innerHTML = `
+        <strong>Primary Diagnosis:</strong> ${data.primary_diagnosis} (${data.confidence}%)
+        <table><thead><tr><th>Diagnostic Class</th><th>Probability</th></tr></thead><tbody>${rows}</tbody></table>
+        <div class="privacy-note">${data.privacy_guarantee}</div>
+      `;
+    }
+
+    async function loadMetrics() {
+      const res = await fetch("/metrics");
+      const data = await res.json();
+      if (data.status) {
+        document.getElementById("metricsArea").innerText = data.status;
+        return;
+      }
+      let rows = "";
+      for (const [name, m] of Object.entries(data)) {
+        rows += `<tr><td>${name}</td><td>${m.final_accuracy}%</td><td>${m.best_accuracy}%</td><td>${m.final_balanced_accuracy}%</td><td>${m.final_macro_f1}%</td></tr>`;
+      }
+      document.getElementById("metricsArea").innerHTML = `
+        <table>
+          <thead><tr><th>Model</th><th>Final Acc</th><th>Best Acc</th><th>Balanced Acc</th><th>Macro-F1</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+        <div class="grid">
+          <img src="/plot" alt="Comparison Curve" onerror="this.style.display='none'"/>
+          <img src="/confusion-matrix" alt="Confusion Matrix" onerror="this.style.display='none'"/>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
